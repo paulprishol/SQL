@@ -1,0 +1,12 @@
+COMMENT ON TABLE person_discounts IS 'Эта таблица содержит информацию о персональных скидках для пользователей в соответствующих пиццериях';
+COMMENT ON COLUMN person_discounts.id IS 'Идентификатор скидки (первичный ключ)';
+COMMENT ON COLUMN person_discounts.person_id IS 'Идентификатор пользователя';
+COMMENT ON COLUMN person_discounts.pizzeria_id IS 'Идентификатор пиццерии';
+COMMENT ON COLUMN person_discounts.discount IS 'Размер скидки на пиццу в процентах';
+COMMENT ON CONSTRAINT fk_person_discounts_person_id ON person_discounts IS 'Ограничение внешнего ключа person_id';
+COMMENT ON CONSTRAINT fk_person_discounts_pizzeria_id ON person_discounts IS 'Ограничение внешнего ключа pizzeria_id';
+COMMENT ON CONSTRAINT ch_nn_person_id ON person_discounts IS 'Проверка на то, что значение в столбце person_id не равно NULL';
+COMMENT ON CONSTRAINT ch_nn_pizzeria_id ON person_discounts IS 'Проверка на то, что значение в столбце pizzeria_id не равно NULL';
+COMMENT ON CONSTRAINT ch_nn_discount ON person_discounts IS 'Проверка на то, что значение в столбце discount не равно NULL';
+COMMENT ON CONSTRAINT ch_range_discount ON person_discounts IS 'Проверка на то, что значение в столбце discount должно быть больше 0 и меньше 100';
+COMMENT ON INDEX idx_person_discounts_unique IS 'Уникальный индекс для столбцов person_id и pizzeria_id таблицы person_discounts';
